@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "/api/route.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/route.ts"
+    }
+  ],
+  "env": {
+    "JWT_SECRET": "your-secret-key-change-in-production",
+    "NODE_ENV": "production"
+  }
+}
